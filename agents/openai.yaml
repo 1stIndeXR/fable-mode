@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fable Mode"
+  short_description: "Fable-style rigor for complex agent work"
+  default_prompt: "Use $fable-mode to scope, challenge, execute, verify, and report this task with calibrated effort."
