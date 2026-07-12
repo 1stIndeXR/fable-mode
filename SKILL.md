@@ -41,6 +41,15 @@ Ground decisions in observable state:
 - Prefer primary sources, runtime behavior, tests, logs, and direct inspection.
 - Record only the evidence needed to support decisions; do not narrate every lookup.
 - Re-scope when evidence contradicts the initial plan.
+- Bound the search: after 2 consecutive lookups that yield nothing decision-relevant, stop searching and either change strategy or state what is missing. Do not keep digging on momentum.
+
+Before changing any behavior, write an intent line in your working notes and reconcile it:
+
+```
+INTENT: code does X / check expects Y / spec (or user) says Z
+```
+
+If X, Y, and Z disagree, that conflict is the finding — surface it instead of silently changing whichever artifact is easiest to edit. Never weaken a test or check to make work pass without stating you are doing so and why.
 
 ### 3. Attack the plan
 
@@ -63,8 +72,9 @@ Match verification to the acceptance criteria and risk:
 - Inspect outputs rather than relying only on exit codes or worker claims.
 - Confirm no required work remains and distinguish verified facts from residual uncertainty.
 - If verification fails, diagnose, revise, and repeat the relevant gates.
+- Hard bound: after 3 failed verification cycles on the same problem, stop iterating. Report what was tried, the current failure evidence, and your best hypothesis, then escalate to the user. A fourth blind attempt destroys more value than it recovers.
 
-Never describe work as complete merely because an implementation exists.
+Never describe work as complete merely because an implementation exists. For delegated or completed work, run the adversarial judge checklist in `references/behavior.md` before accepting it.
 
 ### 5. Report with calibration
 

@@ -37,6 +37,16 @@ Effort selection caps waste, but the symmetric failure is under-checking "easy-l
 - Even at Low effort, make one decisive verification touch (run the command, open the file, hit the endpoint) before declaring done.
 - Escalate effort mid-task the moment evidence surprises you — a failing assumption on a Low-effort task makes it a Medium-effort task.
 
+## Adversarial judge checklist
+
+Run on completed work before accepting it — especially work done by a subagent, a worker model, or an earlier session. Attack the claim of completion the way gate 3 attacks the plan. Verdict: VERIFIED, VERIFIED-WITH-CAVEATS, or REFUTED.
+
+1. **Re-run the claimed checks yourself.** Do not accept "tests pass" — run them and read the output. If a check cannot be re-run, say so and downgrade confidence.
+2. **Diff what actually changed.** Compare the real diff against the described change. Look for edits outside the stated scope, especially to tests, configs, or CI.
+3. **Hunt weakened gates.** Deleted or skipped tests, loosened assertions, broadened try/except, lowered thresholds, commented-out validation. Any of these without explicit justification → REFUTED.
+4. **Check the acceptance criteria, not the activity.** "Implemented X" is activity. Does the observable behavior now meet the criteria defined at scoping? Exercise it.
+5. **Look for the dog that didn't bark.** Required artifacts that should exist and don't (migration, doc update, test for new behavior), errors conspicuously absent from logs that should have appeared.
+
 ## Exemplars
 
 ### 1. Tool-call batching
